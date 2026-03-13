@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<!-- saved from url=(0091)file:///C:/Users/Ashish%20kashyap/OneDrive/Desktop/vijay/deepseek_html_20260313_b2e7e8.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Triumph Café · online menu</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="./Triumph Café · online menu_files/all.min.css">
+    <!-- Google Fonts: mountain vibe -->
+    <link href="./Triumph Café · online menu_files/css2" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: #faf7f2;
+            color: #2d2a24;
+            padding-bottom: 90px; /* space for fixed cart bar */
+        }
+        /* header with mountain theme */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+            /* fallback image – replace with your own "WhatsApp Image 2026-03-12 at 7.10.39 PM.jpeg" if hosted */
+            padding: 2rem 1rem;
+            text-align: center;
+            color: white;
+            border-bottom: 6px solid #d4a373;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 2px 2px 0 #3a5a40;
+        }
+        .hero h2 {
+            font-size: 1.6rem;
+            font-weight: 300;
+            font-style: italic;
+            background: rgba(0,0,0,0.3);
+            display: inline-block;
+            padding: 0.3rem 1.5rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            margin: 0.5rem 0;
+        }
+        .hero .tagline {
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            background: #2d2a24aa;
+            padding: 0.5rem;
+            border-radius: 30px;
+            width: fit-content;
+            margin: 1rem auto 0;
+        }
+        .hero .tagline i {
+            margin-right: 6px;
+            color: #f8c7a2;
+        }
+        /* menu container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2f3e46;
+            border-left: 8px solid #a77b55;
+            padding-left: 1rem;
+            margin: 2rem 0 1.5rem;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+        .menu-item {
+            background: white;
+            border-radius: 24px;
+            padding: 1rem 1.2rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+            border: 1px solid #f0e4d5;
+        }
+        .menu-item:hover {
+            box-shadow: 0 10px 20px rgba(160, 100, 60, 0.1);
+            transform: translateY(-2px);
+        }
+        .item-info h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #3b2e1e;
+        }
+        .item-info p {
+            font-weight: 500;
+            color: #b16e3a;
+            font-size: 1.2rem;
+        }
+        .item-info small {
+            font-size: 0.8rem;
+            color: #777;
+            font-weight: 300;
+            display: block;
+        }
+        .add-btn {
+            background: #d4a373;
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px #b08968aa;
+            transition: 0.2s;
+        }
+        .add-btn:hover {
+            background: #b07d56;
+            transform: scale(1.07);
+        }
+
+        /* fixed bottom cart panel */
+        .cart-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #2f3e46;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            border-top: 3px solid #d4a373;
+        }
+        .cart-info {
+            display: flex;
+            gap: 1.5rem;
+            font-weight: 500;
+            font-size: 1.2rem;
+        }
+        .cart-info i {
+            color: #f8c7a2;
+            margin-right: 5px;
+        }
+        .view-cart-btn {
+            background: #d4a373;
+            border: none;
+            color: #1e2b2e;
+            font-weight: 600;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .view-cart-btn:hover {
+            background: #e6c3a0;
+        }
+
+        /* modal / cart overlay */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background: #fffdf9;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 36px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 25px 40px #1e2b2e55;
+            border: 2px solid #d4a373;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.8rem;
+            color: #2f3e46;
+            margin-bottom: 1.5rem;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2.2rem;
+            cursor: pointer;
+            color: #a77b55;
+        }
+        .cart-items {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed #d4a373;
+        }
+        .cart-item-name {
+            font-weight: 600;
+            flex: 2;
+        }
+        .cart-item-price {
+            font-weight: 500;
+            color: #b16e3a;
+            margin: 0 0.5rem;
+        }
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .qty-btn {
+            background: #d4a373;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .qty-btn.remove-btn {
+            background: #b15e5e;
+        }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            color: #2d2a24;
+        }
+
+        /* customer form */
+        .customer-details {
+            background: #f4ede5;
+            padding: 1.3rem;
+            border-radius: 28px;
+            margin: 1.5rem 0;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            color: #3b2e1e;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2cfbc;
+            border-radius: 40px;
+            font-size: 1rem;
+            background: white;
+        }
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 400;
+        }
+
+        /* action buttons */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .btn-wa {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            border: 2px solid #128C7E;
+        }
+        .btn-upi {
+            background: #6c4f36;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .copy-icon {
+            cursor: pointer;
+            background: #ffffff30;
+            padding: 6px 12px;
+            border-radius: 30px;
+            margin-left: 8px;
+            font-size: 0.9rem;
+        }
+        .upi-id {
+            background: #e7d9cc;
+            padding: 8px 12px;
+            border-radius: 40px;
+            font-family: monospace;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .small-note {
+            font-size: 0.85rem;
+            color: #4b3f31;
+            margin-top: 5px;
+            text-align: center;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem 0 1rem;
+            color: #6b5a48;
+        }
+        hr {
+            border: 1px solid #d4a37355;
+            margin: 2rem 0;
+        }
+        /* phone numbers */
+        .phone-strip {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            background: #2d2a24;
+            color: #fadbc7;
+            padding: 8px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero with theme image (mimicking uploaded photo) -->
+<div class="hero">
+    <h1>TRIUMPH CAFE</h1>
+    <h2>PEACE LOVE MOUNTAINS</h2>
+    <div class="tagline">
+        <span><i class="fas fa-mountain"></i> FOOD · STAY</span>
+        <span><i class="fas fa-phone-alt"></i> 8219005223</span>
+        <span><i class="fas fa-phone-alt"></i> 8894257393</span>
+    </div>
+</div>
+
+<!-- Main menu container -->
+<div class="container" id="menuContainer"><div class="section-title">🌅 Sunrise Breakfast</div><div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Mix Paratha</h3>
+                            <p>₹100</p>
+                        </div>
+                        <button class="add-btn" data-name="Mix Paratha" data-price="100"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Himalayan Aloo Paratha</h3>
+                            <p>₹80</p>
+                        </div>
+                        <button class="add-btn" data-name="Himalayan Aloo Paratha" data-price="80"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Egg Paratha</h3>
+                            <p>₹100</p>
+                        </div>
+                        <button class="add-btn" data-name="Egg Paratha" data-price="100"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Veg Cheese Omelette</h3>
+                            <p>₹120</p>
+                        </div>
+                        <button class="add-btn" data-name="Veg Cheese Omelette" data-price="120"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Masala Omelette</h3>
+                            <p>₹120</p>
+                        </div>
+                        <button class="add-btn" data-name="Masala Omelette" data-price="120"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Plain Omelette</h3>
+                            <p>₹70</p>
+                        </div>
+                        <button class="add-btn" data-name="Plain Omelette" data-price="70"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Bread Omelette</h3>
+                            <p>₹120</p>
+                        </div>
+                        <button class="add-btn" data-name="Bread Omelette" data-price="120"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Puri Bhaji</h3>
+                            <p>₹200</p>
+                        </div>
+                        <button class="add-btn" data-name="Puri Bhaji" data-price="200"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Honey Pancake</h3>
+                            <p>₹180</p>
+                        </div>
+                        <button class="add-btn" data-name="Honey Pancake" data-price="180"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Nutella Pancake</h3>
+                            <p>₹150</p>
+                        </div>
+                        <button class="add-btn" data-name="Nutella Pancake" data-price="150"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chocolate Pancake</h3>
+                            <p>₹150</p>
+                        </div>
+                        <button class="add-btn" data-name="Chocolate Pancake" data-price="150"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Classic Toast (Butter)</h3>
+                            <p>₹70</p>
+                        </div>
+                        <button class="add-btn" data-name="Classic Toast (Butter)" data-price="70"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Classic Toast (Jam)</h3>
+                            <p>₹80</p>
+                        </div>
+                        <button class="add-btn" data-name="Classic Toast (Jam)" data-price="80"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Classic Toast (Nutella)</h3>
+                            <p>₹100</p>
+                        </div>
+                        <button class="add-btn" data-name="Classic Toast (Nutella)" data-price="100"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Classic Toast (Peanut Butter)</h3>
+                            <p>₹100</p>
+                        </div>
+                        <button class="add-btn" data-name="Classic Toast (Peanut Butter)" data-price="100"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Fried Eggs with Toast (2 Eggs)</h3>
+                            <p>₹120</p>
+                        </div>
+                        <button class="add-btn" data-name="Fried Eggs with Toast (2 Eggs)" data-price="120"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div><div class="section-title">🍟 Quick Bites</div><div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Veg Grilled Sandwich</h3>
+                            <p>₹130</p>
+                        </div>
+                        <button class="add-btn" data-name="Veg Grilled Sandwich" data-price="130"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chicken Cheese Sandwich</h3>
+                            <p>₹150</p>
+                        </div>
+                        <button class="add-btn" data-name="Chicken Cheese Sandwich" data-price="150"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>French Fries</h3>
+                            <p>₹150</p>
+                        </div>
+                        <button class="add-btn" data-name="French Fries" data-price="150"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Peri Peri Fries</h3>
+                            <p>₹150</p>
+                        </div>
+                        <button class="add-btn" data-name="Peri Peri Fries" data-price="150"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Cheese Garlic Toast</h3>
+                            <p>₹130</p>
+                        </div>
+                        <button class="add-btn" data-name="Cheese Garlic Toast" data-price="130"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div><div class="section-title">🍕 Oven Pizza</div><div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Farm Fresh Veg Pizza</h3>
+                            <p>₹400</p>
+                        </div>
+                        <button class="add-btn" data-name="Farm Fresh Veg Pizza" data-price="400"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Mushroom &amp; Olive Pizza</h3>
+                            <p>₹400</p>
+                        </div>
+                        <button class="add-btn" data-name="Mushroom &amp; Olive Pizza" data-price="400"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chicken Pizza</h3>
+                            <p>₹450</p>
+                        </div>
+                        <button class="add-btn" data-name="Chicken Pizza" data-price="450"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Margherita Pizza</h3>
+                            <p>₹400</p>
+                        </div>
+                        <button class="add-btn" data-name="Margherita Pizza" data-price="400"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div><div class="section-title">🍝 Pasta &amp; Noodles</div><div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>White Sauce Pasta (Veg)</h3>
+                            <p>₹300</p>
+                        </div>
+                        <button class="add-btn" data-name="White Sauce Pasta (Veg)" data-price="300"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>White Sauce Pasta (Non-Veg)</h3>
+                            <p>₹350</p>
+                        </div>
+                        <button class="add-btn" data-name="White Sauce Pasta (Non-Veg)" data-price="350"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Red Sauce Pasta (Veg)</h3>
+                            <p>₹300</p>
+                        </div>
+                        <button class="add-btn" data-name="Red Sauce Pasta (Veg)" data-price="300"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Red Sauce Pasta (Non-Veg)</h3>
+                            <p>₹350</p>
+                        </div>
+                        <button class="add-btn" data-name="Red Sauce Pasta (Non-Veg)" data-price="350"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Mushroom Pasta</h3>
+                            <p>₹300</p>
+                        </div>
+                        <button class="add-btn" data-name="Mushroom Pasta" data-price="300"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Veg Noodles</h3>
+                            <p>₹250</p>
+                        </div>
+                        <button class="add-btn" data-name="Veg Noodles" data-price="250"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Egg Noodles</h3>
+                            <p>₹280</p>
+                        </div>
+                        <button class="add-btn" data-name="Egg Noodles" data-price="280"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Non-Veg Noodles</h3>
+                            <p>₹300</p>
+                        </div>
+                        <button class="add-btn" data-name="Non-Veg Noodles" data-price="300"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div><div class="section-title">🍢 Veg Starters</div><div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Veg Pakora</h3>
+                            <p>₹220</p>
+                        </div>
+                        <button class="add-btn" data-name="Veg Pakora" data-price="220"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Peanut Masala</h3>
+                            <p>₹150</p>
+                        </div>
+                        <button class="add-btn" data-name="Peanut Masala" data-price="150"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Veg Manchurian</h3>
+                            <p>₹250</p>
+                        </div>
+                        <button class="add-btn" data-name="Veg Manchurian" data-price="250"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chilli Potato</h3>
+                            <p>₹220</p>
+                        </div>
+                        <button class="add-btn" data-name="Chilli Potato" data-price="220"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Honey Chilli Potato</h3>
+                            <p>₹280</p>
+                        </div>
+                        <button class="add-btn" data-name="Honey Chilli Potato" data-price="280"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chilli Paneer</h3>
+                            <p>₹250</p>
+                        </div>
+                        <button class="add-btn" data-name="Chilli Paneer" data-price="250"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Papad</h3>
+                            <p>₹60</p>
+                        </div>
+                        <button class="add-btn" data-name="Papad" data-price="60"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Masala Papad</h3>
+                            <p>₹100</p>
+                        </div>
+                        <button class="add-btn" data-name="Masala Papad" data-price="100"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div><div class="section-title">🍗 Non-Veg Starters</div><div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chilli Chicken (Half)</h3>
+                            <p>₹350</p>
+                        </div>
+                        <button class="add-btn" data-name="Chilli Chicken (Half)" data-price="350"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chilli Chicken (Full)</h3>
+                            <p>₹600</p>
+                        </div>
+                        <button class="add-btn" data-name="Chilli Chicken (Full)" data-price="600"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Crispy Chicken (Half)</h3>
+                            <p>₹350</p>
+                        </div>
+                        <button class="add-btn" data-name="Crispy Chicken (Half)" data-price="350"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Crispy Chicken (Full)</h3>
+                            <p>₹600</p>
+                        </div>
+                        <button class="add-btn" data-name="Crispy Chicken (Full)" data-price="600"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chicken Pakoda (Half)</h3>
+                            <p>₹300</p>
+                        </div>
+                        <button class="add-btn" data-name="Chicken Pakoda (Half)" data-price="300"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chicken Pakoda (Full)</h3>
+                            <p>₹550</p>
+                        </div>
+                        <button class="add-btn" data-name="Chicken Pakoda (Full)" data-price="550"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Garlic Chicken Dry (Half)</h3>
+                            <p>₹300</p>
+                        </div>
+                        <button class="add-btn" data-name="Garlic Chicken Dry (Half)" data-price="300"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Garlic Chicken Dry (Full)</h3>
+                            <p>₹550</p>
+                        </div>
+                        <button class="add-btn" data-name="Garlic Chicken Dry (Full)" data-price="550"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div><div class="section-title">🍛 Main Course Veg</div><div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Dal Tadka</h3>
+                            <p>₹220</p>
+                        </div>
+                        <button class="add-btn" data-name="Dal Tadka" data-price="220"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Dal Fry</h3>
+                            <p>₹220</p>
+                        </div>
+                        <button class="add-btn" data-name="Dal Fry" data-price="220"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Dal Makhani</h3>
+                            <p>₹250</p>
+                        </div>
+                        <button class="add-btn" data-name="Dal Makhani" data-price="250"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Himachali Rajma</h3>
+                            <p>₹250</p>
+                        </div>
+                        <button class="add-btn" data-name="Himachali Rajma" data-price="250"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Mix Veg</h3>
+                            <p>₹220</p>
+                        </div>
+                        <button class="add-btn" data-name="Mix Veg" data-price="220"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Paneer Butter Masala (Half)</h3>
+                            <p>₹280</p>
+                        </div>
+                        <button class="add-btn" data-name="Paneer Butter Masala (Half)" data-price="280"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Paneer Butter Masala (Full)</h3>
+                            <p>₹550</p>
+                        </div>
+                        <button class="add-btn" data-name="Paneer Butter Masala (Full)" data-price="550"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Kadhai Paneer (Half)</h3>
+                            <p>₹280</p>
+                        </div>
+                        <button class="add-btn" data-name="Kadhai Paneer (Half)" data-price="280"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Kadhai Paneer (Full)</h3>
+                            <p>₹550</p>
+                        </div>
+                        <button class="add-btn" data-name="Kadhai Paneer (Full)" data-price="550"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Shahi Paneer (Half)</h3>
+                            <p>₹300</p>
+                        </div>
+                        <button class="add-btn" data-name="Shahi Paneer (Half)" data-price="300"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Shahi Paneer (Full)</h3>
+                            <p>₹550</p>
+                        </div>
+                        <button class="add-btn" data-name="Shahi Paneer (Full)" data-price="550"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div><div class="section-title">🍖 Main Course Non-Veg</div><div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Egg Curry</h3>
+                            <p>₹300</p>
+                        </div>
+                        <button class="add-btn" data-name="Egg Curry" data-price="300"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chicken Masala (Half)</h3>
+                            <p>₹300</p>
+                        </div>
+                        <button class="add-btn" data-name="Chicken Masala (Half)" data-price="300"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chicken Masala (Full)</h3>
+                            <p>₹600</p>
+                        </div>
+                        <button class="add-btn" data-name="Chicken Masala (Full)" data-price="600"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Butter Chicken (Half)</h3>
+                            <p>₹300</p>
+                        </div>
+                        <button class="add-btn" data-name="Butter Chicken (Half)" data-price="300"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Butter Chicken (Full)</h3>
+                            <p>₹600</p>
+                        </div>
+                        <button class="add-btn" data-name="Butter Chicken (Full)" data-price="600"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Kadhai Chicken (Half)</h3>
+                            <p>₹300</p>
+                        </div>
+                        <button class="add-btn" data-name="Kadhai Chicken (Half)" data-price="300"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Kadhai Chicken (Full)</h3>
+                            <p>₹600</p>
+                        </div>
+                        <button class="add-btn" data-name="Kadhai Chicken (Full)" data-price="600"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Rara Chicken (Half)</h3>
+                            <p>₹300</p>
+                        </div>
+                        <button class="add-btn" data-name="Rara Chicken (Half)" data-price="300"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Rara Chicken (Full)</h3>
+                            <p>₹600</p>
+                        </div>
+                        <button class="add-btn" data-name="Rara Chicken (Full)" data-price="600"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Triumph Special Chicken (Half)</h3>
+                            <p>₹300</p>
+                        </div>
+                        <button class="add-btn" data-name="Triumph Special Chicken (Half)" data-price="300"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Triumph Special Chicken (Full)</h3>
+                            <p>₹600</p>
+                        </div>
+                        <button class="add-btn" data-name="Triumph Special Chicken (Full)" data-price="600"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div><div class="section-title">🍚 Roti &amp; Rice</div><div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Plain Roti</h3>
+                            <p>₹20</p>
+                        </div>
+                        <button class="add-btn" data-name="Plain Roti" data-price="20"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Butter Roti</h3>
+                            <p>₹30</p>
+                        </div>
+                        <button class="add-btn" data-name="Butter Roti" data-price="30"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Plain Rice</h3>
+                            <p>₹120</p>
+                        </div>
+                        <button class="add-btn" data-name="Plain Rice" data-price="120"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Jeera Rice</h3>
+                            <p>₹150</p>
+                        </div>
+                        <button class="add-btn" data-name="Jeera Rice" data-price="150"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Veg Fried Rice</h3>
+                            <p>₹200</p>
+                        </div>
+                        <button class="add-btn" data-name="Veg Fried Rice" data-price="200"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Egg Fried Rice</h3>
+                            <p>₹250</p>
+                        </div>
+                        <button class="add-btn" data-name="Egg Fried Rice" data-price="250"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Non-Veg Fried Rice</h3>
+                            <p>₹280</p>
+                        </div>
+                        <button class="add-btn" data-name="Non-Veg Fried Rice" data-price="280"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div><div class="section-title">🍨 Sweet Endings</div><div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chocolate Brownie</h3>
+                            <p>₹200</p>
+                        </div>
+                        <button class="add-btn" data-name="Chocolate Brownie" data-price="200"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Gulab Jamun (2 pcs)</h3>
+                            <p>₹100</p>
+                        </div>
+                        <button class="add-btn" data-name="Gulab Jamun (2 pcs)" data-price="100"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Nutella Pancake</h3>
+                            <p>₹150</p>
+                        </div>
+                        <button class="add-btn" data-name="Nutella Pancake" data-price="150"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Honey Pancake</h3>
+                            <p>₹180</p>
+                        </div>
+                        <button class="add-btn" data-name="Honey Pancake" data-price="180"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Ice Cream</h3>
+                            <p>₹100</p>
+                        </div>
+                        <button class="add-btn" data-name="Ice Cream" data-price="100"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div><div class="section-title">🥤 Signature Drinks</div><div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Triumph Mountain Coffee</h3>
+                            <p>₹60</p>
+                        </div>
+                        <button class="add-btn" data-name="Triumph Mountain Coffee" data-price="60"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Kasol Creamy Cold Coffee</h3>
+                            <p>₹120</p>
+                        </div>
+                        <button class="add-btn" data-name="Kasol Creamy Cold Coffee" data-price="120"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Nutella Shake</h3>
+                            <p>₹150</p>
+                        </div>
+                        <button class="add-btn" data-name="Nutella Shake" data-price="150"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Banana Peanut Butter Shake</h3>
+                            <p>₹180</p>
+                        </div>
+                        <button class="add-btn" data-name="Banana Peanut Butter Shake" data-price="180"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Ginger Lemon Honey Tea</h3>
+                            <p>₹80</p>
+                        </div>
+                        <button class="add-btn" data-name="Ginger Lemon Honey Tea" data-price="80"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Masala Chai</h3>
+                            <p>₹50</p>
+                        </div>
+                        <button class="add-btn" data-name="Masala Chai" data-price="50"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Watermelon Juice</h3>
+                            <p>₹150</p>
+                        </div>
+                        <button class="add-btn" data-name="Watermelon Juice" data-price="150"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Orange Juice</h3>
+                            <p>₹150</p>
+                        </div>
+                        <button class="add-btn" data-name="Orange Juice" data-price="150"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div><div class="section-title">🌙 Evening Specials</div><div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Maggi + Tea</h3>
+                            <p>₹100</p>
+                        </div>
+                        <button class="add-btn" data-name="Maggi + Tea" data-price="100"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Maggi + Coffee</h3>
+                            <p>₹120</p>
+                        </div>
+                        <button class="add-btn" data-name="Maggi + Coffee" data-price="120"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Traveller Thali</h3>
+                            <p>₹300</p>
+                        </div>
+                        <button class="add-btn" data-name="Traveller Thali" data-price="300"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div><div class="section-title">🍲 Soup</div><div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Tomato Soup</h3>
+                            <p>₹150</p>
+                        </div>
+                        <button class="add-btn" data-name="Tomato Soup" data-price="150"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Veg Soup</h3>
+                            <p>₹150</p>
+                        </div>
+                        <button class="add-btn" data-name="Veg Soup" data-price="150"><i class="fas fa-plus"></i></button>
+                    </div>
+                
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Non-Veg Soup</h3>
+                            <p>₹200</p>
+                        </div>
+                        <button class="add-btn" data-name="Non-Veg Soup" data-price="200"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div></div>
+
+<!-- Fixed bottom bar with cart summary -->
+<div class="cart-panel">
+    <div class="cart-info">
+        <span><i class="fas fa-basket-shopping"></i> <span id="itemCount">0</span> items</span>
+        <span><i class="fas fa-indian-rupee-sign"></i> <span id="cartTotal">0</span></span>
+    </div>
+    <button class="view-cart-btn" id="openCartBtn"><i class="fas fa-shopping-cart"></i> Review order</button>
+</div>
+
+<!-- Cart & checkout modal -->
+<div class="modal" id="cartModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span>🛒 your order</span>
+            <button class="close-btn" id="closeModalBtn">×</button>
+        </div>
+        <div id="cartItemsList">
+            <ul class="cart-items" id="cartList"></ul>
+            <div class="total-row">
+                <span>Total</span>
+                <span>₹<span id="modalTotal">0</span></span>
+            </div>
+        </div>
+
+        <!-- Customer details form -->
+        <div class="customer-details">
+            <h4 style="margin-bottom: 10px;">📍 Your details</h4>
+            <div class="form-group">
+                <label>Full name</label>
+                <input type="text" id="custName" placeholder="e.g. Rohan Sharma">
+            </div>
+            <div class="form-group">
+                <label>Phone number (for WhatsApp)</label>
+                <input type="tel" id="custPhone" placeholder="10 digit mobile">
+            </div>
+            <div class="form-group">
+                <label>Guest type</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="guestType" value="Hotel Guest" checked=""> 🏨 Hotel Guest</label>
+                    <label><input type="radio" name="guestType" value="Outsider"> ⛰️ Outsider</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- UPI section + copy -->
+        <div style="background:#fcf2e9; border-radius: 20px; padding: 12px; margin-bottom: 15px;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span style="font-weight:600;">UPI ID:</span>
+                <span class="upi-id" id="upiText">triumphcafe@okhdfcbank</span>
+                <button class="copy-icon" id="copyUpiBtn"><i class="fas fa-copy"></i> copy</button>
+            </div>
+            <p class="small-note">💳 Pay via any UPI app, then send order</p>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="action-buttons">
+            <button class="btn-wa" id="whatsappOrderBtn"><i class="fab fa-whatsapp"></i> Send order via WhatsApp</button>
+            <!-- <button class="btn-upi"><i class="fas fa-pay"></i> Copy UPI (already above)</button> -->
+        </div>
+        <p class="small-note">By sending order, you agree to share details with Triumph Cafe.</p>
+    </div>
+</div>
+
+<!-- phone strip again (footer) -->
+<div class="phone-strip">
+    <span><i class="fas fa-phone"></i> 8219005223</span>
+    <span><i class="fas fa-phone"></i> 8894257393</span>
+</div>
+<footer>
+    🌄 Triumph Café · Manali · since 2012
+</footer>
+
+<script>
+    // -------------------------------------------------------------
+    // Complete menu data (based on provided list)
+    // -------------------------------------------------------------
+    const menuData = [
+        // Sunrise Breakfast
+        { cat: "🌅 Sunrise Breakfast", name: "Mix Paratha", price: 100 },
+        { cat: "🌅 Sunrise Breakfast", name: "Himalayan Aloo Paratha", price: 80 },
+        { cat: "🌅 Sunrise Breakfast", name: "Egg Paratha", price: 100 },
+        { cat: "🌅 Sunrise Breakfast", name: "Veg Cheese Omelette", price: 120 },
+        { cat: "🌅 Sunrise Breakfast", name: "Masala Omelette", price: 120 },
+        { cat: "🌅 Sunrise Breakfast", name: "Plain Omelette", price: 70 },
+        { cat: "🌅 Sunrise Breakfast", name: "Bread Omelette", price: 120 },
+        { cat: "🌅 Sunrise Breakfast", name: "Puri Bhaji", price: 200 },
+        { cat: "🌅 Sunrise Breakfast", name: "Honey Pancake", price: 180 },
+        { cat: "🌅 Sunrise Breakfast", name: "Nutella Pancake", price: 150 },
+        { cat: "🌅 Sunrise Breakfast", name: "Chocolate Pancake", price: 150 },
+        { cat: "🌅 Sunrise Breakfast", name: "Classic Toast (Butter)", price: 70 },
+        { cat: "🌅 Sunrise Breakfast", name: "Classic Toast (Jam)", price: 80 },
+        { cat: "🌅 Sunrise Breakfast", name: "Classic Toast (Nutella)", price: 100 },
+        { cat: "🌅 Sunrise Breakfast", name: "Classic Toast (Peanut Butter)", price: 100 },
+        { cat: "🌅 Sunrise Breakfast", name: "Fried Eggs with Toast (2 Eggs)", price: 120 },
+
+        // Quick Bites
+        { cat: "🍟 Quick Bites", name: "Veg Grilled Sandwich", price: 130 },
+        { cat: "🍟 Quick Bites", name: "Chicken Cheese Sandwich", price: 150 },
+        { cat: "🍟 Quick Bites", name: "French Fries", price: 150 },
+        { cat: "🍟 Quick Bites", name: "Peri Peri Fries", price: 150 },
+        { cat: "🍟 Quick Bites", name: "Cheese Garlic Toast", price: 130 },
+
+        // Pizza
+        { cat: "🍕 Oven Pizza", name: "Farm Fresh Veg Pizza", price: 400 },
+        { cat: "🍕 Oven Pizza", name: "Mushroom & Olive Pizza", price: 400 },
+        { cat: "🍕 Oven Pizza", name: "Chicken Pizza", price: 450 },
+        { cat: "🍕 Oven Pizza", name: "Margherita Pizza", price: 400 },
+
+        // Pasta & Noodles
+        { cat: "🍝 Pasta & Noodles", name: "White Sauce Pasta (Veg)", price: 300 },
+        { cat: "🍝 Pasta & Noodles", name: "White Sauce Pasta (Non-Veg)", price: 350 },
+        { cat: "🍝 Pasta & Noodles", name: "Red Sauce Pasta (Veg)", price: 300 },
+        { cat: "🍝 Pasta & Noodles", name: "Red Sauce Pasta (Non-Veg)", price: 350 },
+        { cat: "🍝 Pasta & Noodles", name: "Mushroom Pasta", price: 300 },
+        { cat: "🍝 Pasta & Noodles", name: "Veg Noodles", price: 250 },
+        { cat: "🍝 Pasta & Noodles", name: "Egg Noodles", price: 280 },
+        { cat: "🍝 Pasta & Noodles", name: "Non-Veg Noodles", price: 300 },
+
+        // Starters Veg
+        { cat: "🍢 Veg Starters", name: "Veg Pakora", price: 220 },
+        { cat: "🍢 Veg Starters", name: "Peanut Masala", price: 150 },
+        { cat: "🍢 Veg Starters", name: "Veg Manchurian", price: 250 },
+        { cat: "🍢 Veg Starters", name: "Chilli Potato", price: 220 },
+        { cat: "🍢 Veg Starters", name: "Honey Chilli Potato", price: 280 },
+        { cat: "🍢 Veg Starters", name: "Chilli Paneer", price: 250 },
+        { cat: "🍢 Veg Starters", name: "Papad", price: 60 },
+        { cat: "🍢 Veg Starters", name: "Masala Papad", price: 100 },
+
+        // Non-Veg Starters
+        { cat: "🍗 Non-Veg Starters", name: "Chilli Chicken (Half)", price: 350 },
+        { cat: "🍗 Non-Veg Starters", name: "Chilli Chicken (Full)", price: 600 },
+        { cat: "🍗 Non-Veg Starters", name: "Crispy Chicken (Half)", price: 350 },
+        { cat: "🍗 Non-Veg Starters", name: "Crispy Chicken (Full)", price: 600 },
+        { cat: "🍗 Non-Veg Starters", name: "Chicken Pakoda (Half)", price: 300 },
+        { cat: "🍗 Non-Veg Starters", name: "Chicken Pakoda (Full)", price: 550 },
+        { cat: "🍗 Non-Veg Starters", name: "Garlic Chicken Dry (Half)", price: 300 },
+        { cat: "🍗 Non-Veg Starters", name: "Garlic Chicken Dry (Full)", price: 550 },
+
+        // Main Course Veg
+        { cat: "🍛 Main Course Veg", name: "Dal Tadka", price: 220 },
+        { cat: "🍛 Main Course Veg", name: "Dal Fry", price: 220 },
+        { cat: "🍛 Main Course Veg", name: "Dal Makhani", price: 250 },
+        { cat: "🍛 Main Course Veg", name: "Himachali Rajma", price: 250 },
+        { cat: "🍛 Main Course Veg", name: "Mix Veg", price: 220 },
+        { cat: "🍛 Main Course Veg", name: "Paneer Butter Masala (Half)", price: 280 },
+        { cat: "🍛 Main Course Veg", name: "Paneer Butter Masala (Full)", price: 550 },
+        { cat: "🍛 Main Course Veg", name: "Kadhai Paneer (Half)", price: 280 },
+        { cat: "🍛 Main Course Veg", name: "Kadhai Paneer (Full)", price: 550 },
+        { cat: "🍛 Main Course Veg", name: "Shahi Paneer (Half)", price: 300 },
+        { cat: "🍛 Main Course Veg", name: "Shahi Paneer (Full)", price: 550 },
+
+        // Main Course Non-Veg
+        { cat: "🍖 Main Course Non-Veg", name: "Egg Curry", price: 300 },
+        { cat: "🍖 Main Course Non-Veg", name: "Chicken Masala (Half)", price: 300 },
+        { cat: "🍖 Main Course Non-Veg", name: "Chicken Masala (Full)", price: 600 },
+        { cat: "🍖 Main Course Non-Veg", name: "Butter Chicken (Half)", price: 300 },
+        { cat: "🍖 Main Course Non-Veg", name: "Butter Chicken (Full)", price: 600 },
+        { cat: "🍖 Main Course Non-Veg", name: "Kadhai Chicken (Half)", price: 300 },
+        { cat: "🍖 Main Course Non-Veg", name: "Kadhai Chicken (Full)", price: 600 },
+        { cat: "🍖 Main Course Non-Veg", name: "Rara Chicken (Half)", price: 300 },
+        { cat: "🍖 Main Course Non-Veg", name: "Rara Chicken (Full)", price: 600 },
+        { cat: "🍖 Main Course Non-Veg", name: "Triumph Special Chicken (Half)", price: 300 },
+        { cat: "🍖 Main Course Non-Veg", name: "Triumph Special Chicken (Full)", price: 600 },
+
+        // Roti & Rice
+        { cat: "🍚 Roti & Rice", name: "Plain Roti", price: 20 },
+        { cat: "🍚 Roti & Rice", name: "Butter Roti", price: 30 },
+        { cat: "🍚 Roti & Rice", name: "Plain Rice", price: 120 },
+        { cat: "🍚 Roti & Rice", name: "Jeera Rice", price: 150 },
+        { cat: "🍚 Roti & Rice", name: "Veg Fried Rice", price: 200 },
+        { cat: "🍚 Roti & Rice", name: "Egg Fried Rice", price: 250 },
+        { cat: "🍚 Roti & Rice", name: "Non-Veg Fried Rice", price: 280 },
+
+        // Sweet Endings
+        { cat: "🍨 Sweet Endings", name: "Chocolate Brownie", price: 200 },
+        { cat: "🍨 Sweet Endings", name: "Gulab Jamun (2 pcs)", price: 100 },
+        { cat: "🍨 Sweet Endings", name: "Nutella Pancake", price: 150 },
+        { cat: "🍨 Sweet Endings", name: "Honey Pancake", price: 180 },
+        { cat: "🍨 Sweet Endings", name: "Ice Cream", price: 100 },
+
+        // Drinks
+        { cat: "🥤 Signature Drinks", name: "Triumph Mountain Coffee", price: 60 },
+        { cat: "🥤 Signature Drinks", name: "Kasol Creamy Cold Coffee", price: 120 },
+        { cat: "🥤 Signature Drinks", name: "Nutella Shake", price: 150 },
+        { cat: "🥤 Signature Drinks", name: "Banana Peanut Butter Shake", price: 180 },
+        { cat: "🥤 Signature Drinks", name: "Ginger Lemon Honey Tea", price: 80 },
+        { cat: "🥤 Signature Drinks", name: "Masala Chai", price: 50 },
+        { cat: "🥤 Signature Drinks", name: "Watermelon Juice", price: 150 },
+        { cat: "🥤 Signature Drinks", name: "Orange Juice", price: 150 },
+
+        // Evening Specials
+        { cat: "🌙 Evening Specials", name: "Maggi + Tea", price: 100 },
+        { cat: "🌙 Evening Specials", name: "Maggi + Coffee", price: 120 },
+        { cat: "🌙 Evening Specials", name: "Traveller Thali", price: 300 },
+
+        // Soup
+        { cat: "🍲 Soup", name: "Tomato Soup", price: 150 },
+        { cat: "🍲 Soup", name: "Veg Soup", price: 150 },
+        { cat: "🍲 Soup", name: "Non-Veg Soup", price: 200 },
+    ];
+
+    // -------------------------------------------------------------
+    // Cart and state
+    // -------------------------------------------------------------
+    let cart = []; // { id: index (or unique), name, price, quantity }
+
+    // Helper to generate stable ID from name+price (since name could repeat)
+    function getItemId(item) {
+        return item.name + '-' + item.price;
+    }
+
+    // Render menu by categories
+    function renderMenu() {
+        const container = document.getElementById('menuContainer');
+        const categories = {};
+        menuData.forEach(item => {
+            if (!categories[item.cat]) categories[item.cat] = [];
+            categories[item.cat].push(item);
+        });
+
+        let html = '';
+        for (let [cat, items] of Object.entries(categories)) {
+            html += `<div class="section-title">${cat}</div>`;
+            html += `<div class="menu-grid">`;
+            items.forEach(item => {
+                html += `
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>${item.name}</h3>
+                            <p>₹${item.price}</p>
+                        </div>
+                        <button class="add-btn" data-name="${item.name}" data-price="${item.price}"><i class="fas fa-plus"></i></button>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+        }
+        container.innerHTML = html;
+    }
+
+    // Update cart UI (count, total, modal list)
+    function updateCartUI() {
+        const totalItems = cart.reduce((acc, i) => acc + i.quantity, 0);
+        const totalPrice = cart.reduce((acc, i) => acc + (i.price * i.quantity), 0);
+        document.getElementById('itemCount').innerText = totalItems;
+        document.getElementById('cartTotal').innerText = totalPrice;
+        document.getElementById('modalTotal').innerText = totalPrice;
+
+        const cartList = document.getElementById('cartList');
+        if (cart.length === 0) {
+            cartList.innerHTML = '<div style="text-align:center; padding:20px;">Your cart is empty 🌄</div>';
+        } else {
+            let li = '';
+            cart.forEach((item, index) => {
+                li += `
+                    <li class="cart-item">
+                        <span class="cart-item-name">${item.name}</span>
+                        <span class="cart-item-price">₹${item.price}</span>
+                        <div class="cart-item-qty">
+                            <button class="qty-btn" data-index="${index}" data-op="decr">−</button>
+                            <span>${item.quantity}</span>
+                            <button class="qty-btn" data-index="${index}" data-op="incr">+</button>
+                            <button class="qty-btn remove-btn" data-index="${index}" data-op="remove"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </li>
+                `;
+            });
+            cartList.innerHTML = li;
+        }
+    }
+
+    // Add item to cart
+    function addToCart(name, price) {
+        const id = getItemId({name, price});
+        const existing = cart.find(item => item.name === name && item.price === price);
+        if (existing) {
+            existing.quantity += 1;
+        } else {
+            cart.push({ name, price, quantity: 1 });
+        }
+        updateCartUI();
+    }
+
+    // Handle cart modifications from modal
+    function handleCartAction(e) {
+        if (!e.target.closest('button')) return;
+        const btn = e.target.closest('button');
+        const index = btn.dataset.index;
+        if (index === undefined) return;
+        const op = btn.dataset.op;
+        if (op === 'incr') {
+            cart[index].quantity += 1;
+        } else if (op === 'decr') {
+            if (cart[index].quantity > 1) cart[index].quantity -= 1;
+            else cart.splice(index, 1);
+        } else if (op === 'remove') {
+            cart.splice(index, 1);
+        }
+        updateCartUI();
+    }
+
+    // Generate WhatsApp message
+    function getWhatsAppText() {
+        const name = document.getElementById('custName').value.trim() || 'Guest';
+        const phone = document.getElementById('custPhone').value.trim() || 'not provided';
+        const guestType = document.querySelector('input[name="guestType"]:checked').value;
+        let itemsList = '';
+        cart.forEach(i => itemsList += `• ${i.name} x${i.quantity} = ₹${i.price*i.quantity}\n`);
+        const total = cart.reduce((acc, i) => acc + i.price*i.quantity, 0);
+        return `🍽️ *New order from Triumph Cafe web menu*%0a%0a*Customer:* ${name}%0a*Phone:* ${phone}%0a*Type:* ${guestType}%0a%0a*Order:*%0a${itemsList}%0a*Total: ₹${total}*%0a%0a🪙 UPI ID: triumphcafe@okhdfcbank (copy from menu)`;
+    }
+
+    // Send WhatsApp (to first number 8219005223)
+    function sendWhatsApp() {
+        if (cart.length === 0) {
+            alert('Cart is empty!');
+            return;
+        }
+        const text = getWhatsAppText();
+        window.open(`https://wa.me/918219005223?text=${text}`, '_blank');
+    }
+
+    // Copy UPI
+    function copyUpi() {
+        const upi = document.getElementById('upiText').innerText;
+        navigator.clipboard.writeText(upi).then(() => {
+            alert('UPI ID copied: ' + upi);
+        });
+    }
+
+    // Event listeners after DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+        renderMenu();
+
+        // Add to cart buttons (delegation)
+        document.getElementById('menuContainer').addEventListener('click', (e) => {
+            const addBtn = e.target.closest('.add-btn');
+            if (addBtn) {
+                const name = addBtn.dataset.name;
+                const price = parseInt(addBtn.dataset.price);
+                addToCart(name, price);
+            }
+        });
+
+        // Open cart modal
+        document.getElementById('openCartBtn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Add some items first 🌄');
+                return;
+            }
+            document.getElementById('cartModal').classList.add('show');
+            updateCartUI();
+        });
+
+        // Close modal
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            document.getElementById('cartModal').classList.remove('show');
+        });
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                document.getElementById('cartModal').classList.remove('show');
+            }
+        });
+
+        // Cart actions (inside modal)
+        document.getElementById('cartList').addEventListener('click', handleCartAction);
+
+        // WhatsApp order
+        document.getElementById('whatsappOrderBtn').addEventListener('click', sendWhatsApp);
+
+        // Copy UPI
+        document.getElementById('copyUpiBtn').addEventListener('click', copyUpi);
+
+        // Pre-fill phone hint (optional)
+    });
+</script>
+<!-- ensure modal is hidden by default -->
+<style>.modal { display: none; } .modal.show { display: flex; }</style>
+
+</body></html>
